@@ -1,59 +1,72 @@
-# [ĐIỀN M2: tên dự án]
+# Ứng dụng hồi quy Logistic đánh giá các yếu tố nguy cơ bệnh động mạch vành
 
-Mẫu dự án học phần **Thống kê Y sinh và Khoa học Dữ liệu (BSDS)**.
-
-> ### Mới bắt đầu? Đọc [QUICKSTART.md](QUICKSTART.md)
-> Việc theo từng mốc: [M1](docs/milestones/M1.md) · [M2](docs/milestones/M2.md) · [M3](docs/milestones/M3.md) · [M4](docs/milestones/M4.md) | [Lỗi thường gặp](docs/FAQ.md) | [Dự án ví dụ](https://github.com/fossbk-spec/bsds-project-template/tree/example)
->
-> Tạo repo nhóm bằng **Use this template**, đặt tên `bsds-<mã lớp>-nhom<hai chữ số>`, chọn **Private**, mời bạn cùng nhóm và giảng viên (`fossbk-spec`). Đến hạn, giảng viên lấy phiên bản trên `main`. **Không đưa dữ liệu bệnh nhân, thông tin cá nhân, dữ liệu có thoả thuận truy cập hoặc khoá bí mật lên GitHub.**
-> Sau khi tạo repo nhóm, xoá khối này và thay tiêu đề.
+Dự án học phần **Thống kê Y sinh và Khoa học Dữ liệu (BSDS)**.
 
 ## 1. Mục tiêu dự án
-[ĐIỀN M2: bài toán y sinh và câu hỏi nghiên cứu chính]
+
+Dự án ứng dụng mô hình hồi quy Logistic nhị phân để đánh giá mối liên quan giữa các yếu tố nguy cơ lâm sàng và khả năng xuất hiện biến cố bệnh động mạch vành trong 10 năm.
+
+Các mục tiêu cụ thể:
+- Xác định và đánh giá mối liên quan giữa các yếu tố lâm sàng với biến cố bệnh động mạch vành.
+- Ước lượng Odds Ratio (OR) và giá trị p của các biến giải thích.
+- Xây dựng mô hình hồi quy Logistic dự đoán biến cố bệnh động mạch vành.
+- Đánh giá hiệu năng mô hình bằng các chỉ số thống kê và phân tích khả năng giải thích kết quả bằng SHAP.
 
 ## 2. Mô tả dữ liệu
-[ĐIỀN M2: nguồn gốc, cỡ mẫu, biến chính, giấy phép]
+
+Nguồn dữ liệu: Framingham Heart Study.
+
+- Số quan sát ban đầu: 4.240.
+- Số biến ban đầu: 16.
+- Số quan sát sau làm sạch: 4.226.
+- Biến kết cục: `TenYearCHD`, biểu thị tình trạng xuất hiện biến cố bệnh động mạch vành trong 10 năm.
+- Các biến giải thích: `male`, `age`, `cigsPerDay`, `BPMeds`, `prevalentStroke`, `diabetes`, `totChol`, `sysBP`, `BMI`, `glucose`.
+
+Dữ liệu được sử dụng cho mục đích học tập và nghiên cứu thống kê. Quyền phân phối lại dữ liệu cần tuân theo điều kiện của nguồn cung cấp dữ liệu gốc.
 
 ## 3. Quy trình làm việc
-Dữ liệu thô → `notebooks/01_cleaning` → `02_eda` → `03_inference` → `reports/`.
 
-[ĐIỀN M3: mô tả các bước riêng của nhóm]
+Quy trình phân tích của nhóm:
+
+Dữ liệu Framingham → Kiểm tra và làm sạch dữ liệu → Xử lý giá trị thiếu và ngoại lai → Phân tích dữ liệu khám phá (EDA) → Lựa chọn biến → Chia tập huấn luyện và kiểm tra → Chuẩn hóa và xử lý mất cân bằng lớp → Xây dựng hồi quy Logistic → Đánh giá mô hình → Diễn giải OR và SHAP.
+
+Mô hình được đánh giá bằng Accuracy, Precision, Recall, Specificity, NPV, F1-score và ROC-AUC.
 
 ## 4. Cài đặt và thực thi
-Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
 
-```bash
-python run.py setup       # cài đặt, chạy một lần
-python run.py data        # lấy hoặc sinh dữ liệu
-python run.py analysis    # chạy notebook theo thứ tự
-python run.py check       # kiểm tra theo mốc trong project.yml; thêm M1..M4 để chọn mốc
-python run.py report      # sinh báo cáo tiến độ
-```
+Yêu cầu môi trường:
+- Python 3.
+- Jupyter Notebook hoặc Google Colab.
+- Các thư viện sử dụng trong phân tích: pandas, numpy, matplotlib, seaborn, scikit-learn, statsmodels và shap.
 
-Kết quả mỗi mục kiểm tra là `ĐẠT`, `LỖI` hoặc `CHƯA KIỂM TRA`.
+Hướng dẫn thực hiện:
+
+1. Clone hoặc tải repository về máy.
+2. Kiểm tra và đặt dữ liệu đầu vào tại đúng vị trí mà notebook yêu cầu.
+3. Cài đặt các thư viện cần thiết.
+4. Mở notebook trong thư mục `notebooks/`.
+5. Chọn Restart Kernel and Run All để chạy toàn bộ quy trình từ đầu.
+6. Kiểm tra kết quả phân tích và các biểu đồ được tạo ra.
+
+Lưu ý: Đường dẫn dữ liệu cần được điều chỉnh theo cấu trúc repository. Notebook không nên phụ thuộc vào đường dẫn riêng trên máy cá nhân.
 
 ## 5. Giới hạn của nghiên cứu
-[ĐIỀN M4: cỡ mẫu, sai lệch dữ liệu, phạm vi áp dụng]
+
+- Dữ liệu Framingham không đại diện mặc nhiên cho toàn bộ dân số, đặc biệt là dân số Việt Nam.
+- Việc xử lý mất cân bằng bằng oversampling có thể ảnh hưởng đến khả năng hiệu chuẩn xác suất dự đoán.
+- Precision của mô hình đạt 26,59%, cho thấy còn nhiều trường hợp dự đoán dương tính giả.
+- Báo cáo chưa trình bày đầy đủ khoảng tin cậy 95% cho các chỉ số đánh giá.
+- Chưa có đánh giá đầy đủ về hiệu chuẩn xác suất và kiểm định chéo.
+- Mô hình chỉ đánh giá mối liên quan và dự đoán nguy cơ, không chứng minh quan hệ nhân quả hoặc thay thế quyết định chuyên môn của bác sĩ.
 
 ---
 
 ## Lộ trình nộp
 
-| Mốc | Tuần | Biểu mẫu và sản phẩm |
-|---|---|---|
-| M1 | 4 | `01` bản ý tưởng |
-| M2 | 8 | `01`, `02`, `03`, `05`, kế hoạch `04`, sàng lọc đạo đức `07` phần A |
-| M3 | 12 | Cập nhật `04`, `05`; nháp `06` |
-| M4 | 15 | `06`, `07` đầy đủ, `08`, khai báo AI, sổ tuyên bố |
-
-Trường cần điền có dạng `[ĐIỀN Mx: ...]`, trong đó `Mx` là mốc phải hoàn thành. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
+Giữ nguyên bảng lộ trình nộp của template gốc.
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md), [rubric](docs/RUBRIC.md) và [checklist nộp bài](docs/SUBMISSION_CHECKLIST.md).
 
-## Chuyển dự án thành case study
-Điền `reports/case_study/`, rồi chạy `python run.py export`. Script từ chối nếu thiếu: đồng ý công bố của mọi thành viên; dữ liệu được phép phân phối lại; `python run.py check M4` đạt toàn bộ; giảng viên duyệt. Dự án không bắt buộc trở thành case study.
-
-Mã ghi hình và kết quả phải lấy đường dẫn từ `src/paths.py` (`FIGURES`, `REPORT`) để chạy được trong gói đã xuất.
-
 ## Giấy phép
-Mã nguồn của mẫu: MIT (`LICENSE`). Biểu mẫu và tài liệu: CC BY 4.0 (`LICENSE-docs`). Chi tiết: [LICENSE_NOTES.md](LICENSE_NOTES.md).
+
+Giữ nguyên nội dung giấy phép theo template gốc. Không tự thay đổi giấy phép mã nguồn hoặc tài liệu.
