@@ -1,1 +1,9 @@
-claim_id,claim,evidence_path,effect_or_ci_or_level,p_value,author,reviewer
+claim_id,claim,evidence_source,evidence_detail
+C01,Dữ liệu Framingham ban đầu có 4240 quan sát và 16 biến,Báo cáo - Phần dữ liệu,Mô tả bộ dữ liệu đầu vào
+C02,Sau quá trình làm sạch dữ liệu còn 4226 quan sát,Báo cáo - Phần tiền xử lý,So sánh số lượng quan sát trước và sau làm sạch
+C03,Tuổi có mối liên quan thuận với odds xuất hiện biến cố bệnh động mạch vành,Bảng kết quả hồi quy Logistic,OR = 1.7878; p < 0.0001
+C04,Số điếu thuốc hút mỗi ngày có mối liên quan thuận với odds xuất hiện biến cố,Bảng kết quả hồi quy Logistic,OR = 1.3268; p < 0.0001
+C05,Huyết áp tâm thu có mối liên quan thuận với odds xuất hiện biến cố,Bảng kết quả hồi quy Logistic,OR = 1.2837; p < 0.0001
+C06,Mô hình đạt ROC-AUC 0.7477 trên tập kiểm tra,Kết quả đánh giá mô hình,ROC-AUC = 0.7477
+C07,Mô hình đạt Recall 69.29% trên tập kiểm tra,Kết quả đánh giá mô hình,Recall = 69.29%
+C08,Mô hình còn hạn chế trong việc dự đoán đúng nhóm dương tính,Kết quả đánh giá mô hình,Precision = 26.59%
